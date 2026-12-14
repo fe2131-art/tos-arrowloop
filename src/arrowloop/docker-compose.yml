@@ -1,0 +1,96 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # ArrowLoop 3.3.4 is a two-way file sync with a built-in web UI:
+    # it keeps two folders in step and shows the plan (every copy,
+    # deletion and conflict) before anything moves, with a per-job
+    # state database, a trash and brakes that refuse an implausible
+    # deletion. Packaged unmodified from the official
+    # junkerderprovinz/arrowloop Docker Hub image, version-pinned
+    # 3.3.4 for amd64 and arm64 (verified from the Docker Hub API
+    # this run: amd64 609ece15cd5e, 84,119,443 bytes; arm64
+    # b40fb18463d3, 81,589,348 bytes; tag digest 6979354f6282),
+    # not latest. Licence: AGPL-3.0 (upstream LICENSE bundled
+    # verbatim as upstream-LICENSE.txt).
+    # This package is not affiliated with or endorsed by the
+    # ArrowLoop project; the name is used only to identify the
+    # unmodified software.
+    # Single container. No external database: the state databases,
+    # the run log and the sign-in data live in /config (created
+    # on first start). No PostgreSQL, no Redis, no second
+    # container. rclone is compiled into the Go binary as a
+    # library, not a second executable.
+    image: junkerderprovinz/arrowloop:3.3.4
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # Web UI only: <NAS>:19228 (8422 inside the container, the
+    # only published port). WARNING: no password is set at first
+    # start. Anyone who can reach port 19228 can run jobs, download
+    # or restore the settings backup and empty the trash, so keep
+    # port 19228 on a trusted LAN only and set a password under
+    # Settings, Security (12 characters or more) before exposing
+    # it. Plain HTTP.
+    ports:
+      - "19228:8422"
+    # App data folder: /config holds arrowloop.json (jobs), the
+    # per-job state databases, history.db (run log), signin.json
+    # and app.key (both mode 600, created on first start, survive
+    # restarts: verified live this run). /data is where the user
+    # puts the folders to sync: every sync folder a job points at
+    # must live under this folder, so nothing outside the app data
+    # folder is ever touched. Remote targets (SFTP, WebDAV, S3 or
+    # any other rclone backend) are optional and configured by the
+    # user in the UI; a local-only job needs no remote at all.
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/config:/config
+      - /Volume1/DockerAppData/__APP_ID__/sync:/data
+    # No credential is set here. TZ only, plus two behaviour
+    # settings. ARROWLOOP_UMASK=022 is the restrictive behaviour
+    # the upstream Dockerfile itself suggests (the image default
+    # is 000, which leaves synced copies world-writable); with
+    # uid 1000 the copies stay owned by the app user and readable
+    # by the owner. HOME=/config is required for non-root runs:
+    # the bundled rclone library creates $HOME/.config/rclone on
+    # startup, and the image default HOME (/root) is not writable
+    # by uid 1000; pointing HOME at /config keeps that directory
+    # (and a future rclone.conf) inside the app data folder.
+    # Verified live this run: with HOME=/config the server starts
+    # and writes /config/.config/rclone, and no file is written
+    # outside /config or /data.
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - ARROWLOOP_UMASK=022
+      - HOME=/config
+    # Non-root: the image runs as root by default (no USER in the
+    # image; the Dockerfile says so openly), but no root step is
+    # needed. The entrypoint is tini plus a static Go binary
+    # (mode 0755, verified from the image), there is no entrypoint
+    # script and no chown step, the only writes are /config and
+    # the user-chosen folders under /data, the port (8422) is
+    # unprivileged, and the container runs fine with /proc absent
+    # (verified live on this VM). A live non-root start could not
+    # be run on this VM (its container runtime maps uid 0 only:
+    # --user 1000:1000 fails in crun with setresgid EINVAL, same
+    # as the earlier Sortarr and parse-dmarc checks), so the
+    # evidence is the image layout plus these live root-run
+    # observations, and the live boot check below ran as root on
+    # this VM only. No root_exemption is declared.
+    user: "1000:1000"
+    # Built-in healthcheck command (also declared by the upstream
+    # Dockerfile; the pulled image's runtime config does not carry
+    # it, so it is declared here explicitly). Probes the running
+    # interface and exits 0 while it answers, 1 when it does not:
+    # verified live this run (exit 0 with the server up, exit 1
+    # with it stopped, probing /api/signin/v1/options).
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/arrowloop", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+x-app-meta:
+  web:
+    port: 19228
+    protocol: http
