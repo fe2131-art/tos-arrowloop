@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the ArrowLoop TOS 7 Docker application.
+# File name MUST be: arrowloop.lang
+# 26 languages per guide 8.5.1. Sections not translated are
+# filled with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop 让两个文件夹双向保持同步，并在移动任何文件之前先展示计划：下一次运行的每一次复制、删除和冲突，配合每个任务的状态数据库、回收站和拒绝不合理删除的制动器。它在 TerraMaster NAS 的单个容器中运行，地址为 http://<NAS>:19228（容器内 8422），基于官方 junkerderprovinz/arrowloop Docker Hub 镜像原样打包（v3.3.4；AGPL-3.0 许可证）。同步文件夹位于应用数据文件夹（/data）之下：让每个任务指向其中的文件夹，或添加远程目标（SFTP、WebDAV、S3 或任意 rclone 后端）进行云同步；应用数据文件夹之外的任何内容都不会被触碰。首次启动时未设置密码：请打开“设置”、“安全”并设置 12 个字符以上的密码；在此之前，任何能访问端口 19228 的人都能运行任务，因此请仅在可信局域网内使用。以非特权用户（uid/gid 1000:1000）运行。明文 HTTP。首次下载约 80 MB，数秒内启动。"
+
+[zh-hk]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop 讓兩個資料夾雙向保持同步，並在移動任何檔案之前先展示計劃：下一次執行的每一次複製、刪除和衝突，配合每個任務的狀態資料庫、回收站和拒絕不合理刪除的制動器。它在 TerraMaster NAS 的單個容器中運行，地址為 http://<NAS>:19228（容器內 8422），基於官方 junkerderprovinz/arrowloop Docker Hub 映像原樣打包（v3.3.4；AGPL-3.0 許可證）。同步資料夾位於應用程式資料資料夾（/data）之下：讓每個任務指向其中的資料夾，或添加遠端目標（SFTP、WebDAV、S3 或任意 rclone 後端）進行雲端同步；應用程式資料資料夾之外的任何內容都不會被觸碰。首次啟動時未設定密碼：請打開“設定”、“安全”並設定 12 個字元以上的密碼；在此之前，任何能存取連接埠 19228 的人都能執行任務，因此請僅在可信區域網路內使用。以非特權使用者（uid/gid 1000:1000）運行。明文 HTTP。首次下載約 80 MB，數秒內啟動。"
+
+[en-us]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[ko-kr]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop는 두 폴더를 양방향으로 동기화하며, 아무것도 이동하기 전에 계획을 먼저 보여줍니다. 다음 실행의 모든 복사, 삭제, 충돌을 작업별 상태 데이터베이스, 휴지통, 터무니없는 삭제를 막는 브레이크와 함께 확인할 수 있습니다. TerraMaster NAS의 단일 컨테이너에서 http://<NAS>:19228(컨테이너 내 8422)로 실행되며 공식 junkerderprovinz/arrowloop Docker Hub 이미지를 수정 없이 패키징했습니다(v3.3.4, AGPL-3.0 라이선스). 동기화 폴더는 앱 데이터 폴더(/data) 아래에 있습니다. 각 작업을 그 안의 폴더로 지정하거나 원격 대상(SFTP, WebDAV, S3 또는 모든 rclone 백엔드)을 추가해 클라우드 동기화를 사용하세요. 앱 데이터 폴더 밖의 것은 건드리지 않습니다. 첫 시작 시 비밀번호가 설정되어 있지 않습니다. 설정, 보안에서 12자 이상의 비밀번호를 설정하세요. 그 전까지는 포트 19228에 도달할 수 있는 누구나 작업을 실행할 수 있으므로 신뢰할 수 있는 LAN에서만 사용하세요. 비특권 사용자(uid/gid 1000:1000)로 실행됩니다. 평문 HTTP입니다. 첫 다운로드 약 80MB이며 몇 초 안에 시작됩니다."
+
+[ja-jp]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop は2つのフォルダを双方向に同期し、何かを移動する前に計画を表示します。次回実行のすべてのコピー・削除・競合を、ジョブごとの状態データベース、ごみ箱、不合理な削除を拒むブレーキとともに確認できます。TerraMaster NAS の単一コンテナで動作し、アドレスは http://<NAS>:19228（コンテナ内 8422）です。公式 junkerderprovinz/arrowloop Docker Hub イメージを無改変でパッケージしました（v3.3.4、AGPL-3.0 ライセンス）。同期フォルダはアプリデータフォルダ（/data）配下に置きます。各ジョブをその中のフォルダに向け、クラウド同期にはリモートターゲット（SFTP、WebDAV、S3、任意の rclone バックエンド）を追加します。アプリデータフォルダの外側には触れません。初回起動時にパスワードは設定されていません。設定、セキュリティで12文字以上のパスワードを設定してください。それまではポート 19228 に到達できる人は誰でもジョブを実行できるため、信頼できる LAN でのみ使ってください。非特権ユーザー（uid/gid 1000:1000）で動作します。平文 HTTP です。初回ダウンロード約 80 MB、数秒で起動します。"
+
+[de-de]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop hält zwei Ordner in beide Richtungen synchron und zeigt Ihnen den Plan, bevor es etwas bewegt: jede Kopie, jede Löschung und jeden Konflikt des nächsten Laufs, mit einer Zustandsdatenbank pro Auftrag, einem Papierkorb und Bremsen, die eine unplausible Löschung verweigern. Es läuft in einem einzigen Container auf Ihrem TerraMaster NAS unter http://<NAS>:19228 (8422 im Container), unverändert aus dem offiziellen junkerderprovinz/arrowloop Docker-Hub-Image paketiert (v3.3.4; AGPL-3.0-Lizenz). Synchronisierte Ordner liegen unter dem App-Datenordner (/data): Weisen Sie jeden Auftrag auf Ordner darin, oder fügen Sie für Cloud-Sync ein entferntes Ziel hinzu (SFTP, WebDAV, S3 oder ein beliebiges rclone-Backend); außerhalb des App-Datenordners wird nichts berührt. Beim ersten Start ist kein Passwort gesetzt: Öffnen Sie Einstellungen, Sicherheit und legen Sie eines mit 12 oder mehr Zeichen an; bis dahin kann jeder, der Port 19228 erreicht, Aufträge starten, also nur in einem vertrauenswürdigen LAN verwenden. Es läuft als unprivilegierter Benutzer (uid/gid 1000:1000). Unverschlüsseltes HTTP. Erster Download etwa 80 MB; startet in wenigen Sekunden."
+
+[fr-fr]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop garde deux dossiers synchronisés dans les deux sens et vous montre le plan avant de déplacer quoi que ce soit : chaque copie, chaque suppression et chaque conflit de la prochaine exécution, avec une base d'état par tâche, une corbeille et des freins qui refusent une suppression invraisemblable. Il fonctionne dans un seul conteneur sur votre NAS TerraMaster, sur http://<NAS>:19228 (8422 dans le conteneur), empaqueté sans modification depuis l'image officielle junkerderprovinz/arrowloop de Docker Hub (v3.3.4 ; licence AGPL-3.0). Les dossiers synchronisés vivent sous le dossier de données de l'application (/data) : pointez chaque tâche vers des dossiers qui s'y trouvent, ou ajoutez une cible distante (SFTP, WebDAV, S3 ou tout autre moteur rclone) pour la synchronisation cloud ; rien en dehors du dossier de données n'est touché. Aucun mot de passe n'est défini au premier démarrage : ouvrez Paramètres, Sécurité et définissez-en un de 12 caractères ou plus ; jusque-là, toute personne pouvant atteindre le port 19228 peut lancer des tâches, donc utilisez-le uniquement sur un LAN de confiance. Il fonctionne avec un utilisateur non privilégié (uid/gid 1000:1000). HTTP en clair. Premier téléchargement d'environ 80 Mo ; démarre en quelques secondes."
+
+[it-it]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop mantiene due cartelle sincronizzate in entrambe le direzioni e ti mostra il piano prima di spostare qualsiasi cosa: ogni copia, eliminazione e conflitto della prossima esecuzione, con un database di stato per processo, un cestino e freni che rifiutano un'eliminazione non plausibile. Funziona in un singolo container sul tuo NAS TerraMaster, su http://<NAS>:19228 (8422 nel container), pacchettizzato senza modifiche dall'immagine ufficiale junkerderprovinz/arrowloop di Docker Hub (v3.3.4; licenza AGPL-3.0). Le cartelle sincronizzate vivono sotto la cartella dati dell'app (/data): indirizza ogni processo verso cartelle al suo interno, oppure aggiungi una destinazione remota (SFTP, WebDAV, S3 o qualsiasi altro backend rclone) per la sincronizzazione cloud; nulla al di fuori della cartella dati viene toccato. Al primo avvio non è impostata alcuna password: apri Impostazioni, Sicurezza e impostane una di 12 o più caratteri; fino ad allora chiunque possa raggiungere la porta 19228 può avviare processi, quindi usalo solo su una LAN fidata. Funziona con un utente non privilegiato (uid/gid 1000:1000). HTTP in chiaro. Primo download di circa 80 MB; si avvia in pochi secondi."
+
+[es-es]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop mantiene dos carpetas sincronizadas en ambas direcciones y te muestra el plan antes de mover nada: cada copia, eliminación y conflicto de la próxima ejecución, con una base de estado por tarea, una papelera y frenos que rechazan una eliminación inverosímil. Funciona en un solo contenedor en tu NAS TerraMaster, en http://<NAS>:19228 (8422 en el contenedor), empaquetado sin modificar desde la imagen oficial junkerderprovinz/arrowloop de Docker Hub (v3.3.4; licencia AGPL-3.0). Las carpetas sincronizadas viven bajo la carpeta de datos de la aplicación (/data): apunta cada tarea a carpetas dentro de ella, o añade un destino remoto (SFTP, WebDAV, S3 o cualquier otro backend de rclone) para la sincronización en la nube; nada fuera de la carpeta de datos se toca. No hay contraseña en el primer inicio: abre Ajustes, Seguridad y define una de 12 caracteres o más; hasta entonces, cualquiera que pueda llegar al puerto 19228 puede ejecutar tareas, así que úsalo solo en una LAN de confianza. Funciona con un usuario sin privilegios (uid/gid 1000:1000). HTTP sin cifrar. Primera descarga de unos 80 MB; arranca en pocos segundos."
+
+[hu-hu]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[pl-pl]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[tr-tr]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[ru-ru]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[pt-pt]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[cs-cz]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[da-dk]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[nl-nl]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[nb-no]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[sv-se]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[el-gr]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[ro-ro]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[th-th]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[vi-vn]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[id-id]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[ar-sa]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
+
+[he-il]
+name = "ArrowLoop"
+auth = "__PUBLISHER__"
+descript = "ArrowLoop keeps two folders in step, in both directions, and shows you the plan before it moves anything: every copy, deletion and conflict of the next run, with a per-job state database, a trash and brakes that refuse an implausible deletion. It runs in a single container on your TerraMaster NAS at http://<NAS>:19228 (8422 in the container), packaged unmodified from the official junkerderprovinz/arrowloop Docker Hub image (v3.3.4; AGPL-3.0 licence). Sync folders live under the app data folder (/data): point each job at folders inside it, or add a remote target (SFTP, WebDAV, S3 or any rclone backend) for cloud sync; nothing outside the app data folder is touched. No password is set at first start: open Settings, Security and set one of 12 characters or more; until then anyone who can reach port 19228 can run jobs, so keep it on a trusted LAN only. It runs as a non-root user (uid/gid 1000:1000). Plain HTTP. First download about 80 MB; starts in a few seconds."
